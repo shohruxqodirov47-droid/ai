@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dasturxon — Milliy taomlar restorani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#151f33;
+    --ink-2:#1c2a45;
+    --paper:#f4ecd8;
+    --paper-dim:#e9dfc4;
+    --saffron:#cc9a3b;
+    --saffron-light:#e0b65c;
+    --pomegranate:#a63d3d;
+    --teal:#2e6363;
+    --charcoal:#241c12;
+    --line: rgba(244,236,216,0.16);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--charcoal);
+    font-family:'Manrope', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* ---------- ikat divider ---------- */
+  .ikat{
+    height:22px;
+    width:100%;
+    background-image: repeating-linear-gradient(45deg, var(--saffron) 0 3px, transparent 3px 14px),
+                       repeating-linear-gradient(-45deg, var(--pomegranate) 0 3px, transparent 3px 14px);
+    background-color:var(--teal);
+    opacity:0.92;
+  }
+  .ikat.dark{ filter:brightness(0.9); }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(21,31,51,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 0;
+  }
+  .logo{
+    color:var(--paper);
+    font-size:1.5rem;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo svg{width:30px; height:30px; flex-shrink:0;}
+  .nav-links{
+    display:flex; gap:34px;
+    list-style:none;
+  }
+  .nav-links a{
+    color:var(--paper-dim);
+    font-size:0.92rem;
+    font-weight:600;
+    letter-spacing:0.02em;
+    position:relative;
+    padding-bottom:4px;
+    transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--saffron-light);}
+  .nav-links a::after{
+    content:"";
+    position:absolute; left:0; bottom:0;
+    width:0; height:2px; background:var(--saffron);
+    transition:width .25s;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 22px;
+    border-radius:2px;
+    font-weight:700;
+    font-size:0.88rem;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    cursor:pointer;
+    border:1.5px solid transparent;
+    transition:transform .18s ease, background .2s, color .2s, border-color .2s;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{ background:var(--saffron); color:var(--ink); }
+  .btn-primary:hover{ background:var(--saffron-light); }
+  .btn-ghost{ border-color:var(--paper-dim); color:var(--paper); }
+  .btn-ghost:hover{ border-color:var(--saffron); color:var(--saffron-light); }
+  .burger{display:none; color:var(--paper); font-size:1.6rem; cursor:pointer; background:none; border:none;}
+  @media (max-width:860px){
+    .nav-links, .nav-actions{display:none;}
+    .burger{display:block;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:radial-gradient(circle at 82% 20%, #223357 0%, var(--ink) 55%), var(--ink);
+    color:var(--paper);
+    position:relative;
+    padding:96px 0 110px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: radial-gradient(rgba(204,154,59,0.10) 1.5px, transparent 1.5px);
+    background-size:26px 26px;
+    opacity:0.5;
+  }
+  .hero-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:40px; align-items:center;
+  }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    color:var(--saffron-light);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"—"; color:var(--pomegranate);}
+  .hero h1{
+    font-size:clamp(2.6rem, 5.4vw, 4.3rem);
+    line-height:1.04;
+    color:var(--paper);
+  }
+  .hero h1 em{ font-style:italic; color:var(--saffron-light); }
+  .hero p.lead{
+    margin-top:22px; max-width:480px;
+    color:var(--paper-dim);
+    font-size:1.08rem;
+  }
+  .hero-actions{ display:flex; gap:16px; margin-top:36px; flex-wrap:wrap; }
+  .hero-stats{
+    display:flex; gap:34px; margin-top:56px; flex-wrap:wrap;
+  }
+  .hero-stats div{ border-left:2px solid var(--saffron); padding-left:14px; }
+  .hero-stats b{ display:block; font-family:'Fraunces',serif; font-size:1.7rem; color:var(--paper); }
+  .hero-stats span{ font-size:0.8rem; color:var(--paper-dim); }
+
+  .plate-wrap{ position:relative; display:flex; justify-content:center; align-items:center; }
+  .plate-wrap svg{ width:100%; max-width:420px; }
+  .float-tag{
+    position:absolute;
+    background:var(--paper);
+    color:var(--ink);
+    padding:10px 16px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    border-radius:2px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.35);
+  }
+  .float-tag.a{ top:6%; left:-4%; }
+  .float-tag.b{ bottom:8%; right:-6%; }
+
+  /* ---------- section heading ---------- */
+  .section{ padding:96px 0; }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head .eyebrow{ color:var(--pomegranate); }
+  .section-head .eyebrow::before{ color:var(--teal); }
+  .section-head h2{ font-size:clamp(2rem, 3.6vw, 2.8rem); color:var(--ink); }
+  .section-head p{ margin-top:14px; color:#5a5040; font-size:1.02rem; max-width:520px; }
+  .section.dark{ background:var(--ink); color:var(--paper); }
+  .section.dark .section-head h2{ color:var(--paper); }
+  .section.dark .section-head p{ color:var(--paper-dim); }
+
+  /* ---------- about ---------- */
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{ color:#4a4030; margin-bottom:16px; font-size:1.02rem; }
+  .about-figures{ display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--ink); }
+  .about-figures div{
+    background:var(--paper); padding:30px 24px;
+  }
+  .about-figures b{ font-family:'Fraunces',serif; font-size:2.1rem; color:var(--pomegranate); display:block; }
+  .about-figures span{ font-size:0.84rem; color:#655a44; }
+
+  /* ---------- menu ---------- */
+  .tabs{
+    display:flex; gap:10px; flex-wrap:wrap;
+    margin-bottom:44px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:0;
+  }
+  .tab-btn{
+    background:none; border:none;
+    color:var(--paper-dim);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    padding:10px 4px;
+    cursor:pointer;
+    border-bottom:2px solid transparent;
+    transition:color .2s, border-color .2s;
+  }
+  .tab-btn.active, .tab-btn:hover{ color:var(--saffron-light); border-color:var(--saffron); }
+
+  .menu-grid{ display:none; grid-template-columns:1fr 1fr; gap:16px 48px; }
+  .menu-grid.active{ display:grid; }
+  @media (max-width:760px){ .menu-grid{grid-template-columns:1fr;} }
+  .dish{
+    display:flex; align-items:baseline; gap:10px;
+    padding:16px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .dish-name{ flex-shrink:0; }
+  .dish-name h4{ font-family:'Fraunces',serif; font-weight:600; font-size:1.12rem; color:var(--paper); }
+  .dish-name p{ font-size:0.83rem; color:var(--paper-dim); margin-top:3px; max-width:280px; }
+  .dish-leader{ flex:1; border-bottom:1px dotted rgba(244,236,216,0.35); position:relative; top:-6px; min-width:20px; }
+  .dish-price{ flex-shrink:0; font-family:'IBM Plex Mono', monospace; color:var(--saffron-light); font-size:0.98rem; }
+
+  /* ---------- ambience ---------- */
+  .amb-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media (max-width:760px){ .amb-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .amb-grid{grid-template-columns:1fr;} }
+  .amb-card{
+    background:var(--ink);
+    aspect-ratio:4/5;
+    position:relative;
+    overflow:hidden;
+    border-radius:2px;
+  }
+  .amb-card svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .amb-card span{
+    position:absolute; left:16px; bottom:14px;
+    color:var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.76rem;
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- testimonials ---------- */
+  .testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+  @media (max-width:860px){ .testi-grid{grid-template-columns:1fr;} }
+  .testi{
+    background:var(--paper-dim);
+    border-left:3px solid var(--pomegranate);
+    padding:28px 26px;
+  }
+  .testi p{ font-size:1rem; color:#4a4030; margin-bottom:18px; font-style:italic; }
+  .testi b{ display:block; font-size:0.9rem; color:var(--ink); }
+  .testi span{ font-size:0.78rem; color:#7a7058; }
+
+  /* ---------- reservation ---------- */
+  .resv{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:0;
+    background:var(--ink); color:var(--paper);
+    border-radius:2px; overflow:hidden;
+  }
+  @media (max-width:860px){ .resv{grid-template-columns:1fr;} }
+  .resv-info{ padding:56px 46px; background:#101a2c; }
+  .resv-info h3{ font-size:1.7rem; margin-bottom:16px; }
+  .resv-info p{ color:var(--paper-dim); font-size:0.95rem; margin-bottom:26px; }
+  .resv-info .row{ display:flex; gap:12px; margin-bottom:14px; font-size:0.9rem; align-items:flex-start;}
+  .resv-info .row b{ color:var(--saffron-light); font-family:'IBM Plex Mono',monospace; font-size:0.78rem; text-transform:uppercase; min-width:76px; }
+  .resv-form{ padding:56px 46px; }
+  .field{ margin-bottom:18px; }
+  .field label{ display:block; font-size:0.78rem; font-family:'IBM Plex Mono', monospace; color:var(--paper-dim); margin-bottom:7px; text-transform:uppercase; letter-spacing:0.04em; }
+  .field input, .field select{
+    width:100%; background:transparent; border:none; border-bottom:1px solid var(--line);
+    color:var(--paper); font-family:'Manrope', sans-serif; font-size:0.98rem; padding:9px 2px;
+    outline:none; transition:border-color .2s;
+  }
+  .field input::placeholder{ color:#5a6684; }
+  .field input:focus, .field select:focus{ border-color:var(--saffron); }
+  .field select option{ background:var(--ink); }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .form-note{ font-size:0.78rem; color:var(--paper-dim); margin-top:6px; }
+
+  /* ---------- footer ---------- */
+  footer{ background:#0f1826; color:var(--paper-dim); padding:60px 0 30px; }
+  .foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; margin-bottom:50px;}
+  @media (max-width:760px){ .foot-grid{grid-template-columns:1fr 1fr;} }
+  .foot-grid h5{ color:var(--paper); font-size:0.82rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:16px; font-family:'IBM Plex Mono',monospace;}
+  .foot-grid ul{ list-style:none; }
+  .foot-grid li{ margin-bottom:9px; font-size:0.9rem; }
+  .foot-grid li a:hover{ color:var(--saffron-light); }
+  .foot-logo{ color:var(--paper); font-size:1.4rem; margin-bottom:14px; display:flex; align-items:center; gap:8px;}
+  .foot-logo svg{ width:24px; height:24px; }
+  .foot-bottom{
+    border-top:1px solid var(--line); padding-top:24px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-size:0.8rem; color:#5f6a86;
+  }
+
+  ::selection{ background:var(--saffron); color:var(--ink); }
+  :focus-visible{ outline:2px solid var(--saffron-light); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important; scroll-behavior:auto !important;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#cc9a3b" stroke-width="1.6"/><path d="M20 6v6M20 28v6M6 20h6M28 20h6M10.5 10.5l4 4M25.5 25.5l4 4M10.5 29.5l4-4M25.5 14.5l4-4" stroke="#cc9a3b" stroke-width="1.4" stroke-linecap="round"/><circle cx="20" cy="20" r="5" fill="#a63d3d"/></svg>
+      Dasturxon
+    </a>
+    <ul class="nav-links">
+      <li><a href="#top">Bosh sahifa</a></li>
+      <li><a href="#taomlar">Menyu</a></li>
+      <li><a href="#biz-haqimizda">Biz haqimizda</a></li>
+      <li><a href="#sharhlar">Sharhlar</a></li>
+      <li><a href="#bandlash">Bandlash</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#bandlash" class="btn btn-primary">Stol band qilish</a>
+    </div>
+    <button class="burger" aria-label="menyu">☰</button>
+  </div>
+</header>
+
+<div class="ikat"></div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Toshkent · 1994 yildan buyon</div>
+      <h1>Har bir taom — <em>bir hikoya</em>, har bir mehmon — oilamiz.</h1>
+      <p class="lead">Dasturxon — bu ота-боболаримиздан қолган рецептлар асосида, олов ва сабр билан тайёрланадиган миллий таомлар маскани. Ош, шашлик, манти — hammasi bugun, siz uchun.</p>
+      <div class="hero-actions">
+        <a href="#bandlash" class="btn btn-primary">Stol band qilish</a>
+        <a href="#taomlar" class="btn btn-ghost">Menyuni ko'rish ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>31</b><span>yillik tajriba</span></div>
+        <div><b>48</b><span>milliy taom turi</span></div>
+        <div><b>4.9</b><span>mijozlar bahosi</span></div>
+      </div>
+    </div>
+    <div class="plate-wrap">
+      <svg viewBox="0 0 420 420" fill="none">
+        <circle cx="210" cy="210" r="200" fill="#1c2a45"/>
+        <circle cx="210" cy="210" r="200" stroke="#cc9a3b" stroke-width="1.5" stroke-dasharray="2 8"/>
+        <circle cx="210" cy="210" r="150" fill="#e0b65c"/>
+        <circle cx="210" cy="210" r="150" stroke="#a63d3d" stroke-width="3"/>
+        <g stroke="#a63d3d" stroke-width="2.5">
+          <circle cx="210" cy="210" r="118"/>
+        </g>
+        <!-- pilaf mound -->
+        <ellipse cx="210" cy="225" rx="98" ry="58" fill="#cc9a3b"/>
+        <ellipse cx="210" cy="212" rx="88" ry="50" fill="#e0b65c"/>
+        <g fill="#a63d3d">
+          <circle cx="170" cy="200" r="7"/>
+          <circle cx="250" cy="196" r="6"/>
+          <circle cx="210" cy="180" r="6.5"/>
+          <circle cx="195" cy="230" r="6"/>
+          <circle cx="240" cy="225" r="5.5"/>
+        </g>
+        <g stroke="#7a5a1f" stroke-width="1.4" opacity="0.5">
+          <path d="M140 210 Q210 190 280 210"/>
+          <path d="M150 225 Q210 208 270 225"/>
+        </g>
+      </svg>
+      <div class="float-tag a">osh · 45 000 so'm</div>
+      <div class="float-tag b">shashlik · 32 000 so'm</div>
+    </div>
+  </div>
+</section>
+
+<div class="ikat"></div>
+
+<!-- ABOUT -->
+<section class="section" id="biz-haqimizda">
+  <div class="wrap about-grid">
+    <div>
+      <div class="section-head" style="margin-bottom:26px;">
+        <div class="eyebrow">Bizning hikoyamiz</div>
+        <h2>Otaboshdan qolgan olov, bugungi did bilan</h2>
+      </div>
+      <p>Dasturxon 1994 yilda kichik oilaviy oshxona sifatida ochilgan. Bugun biz Toshkentning eng sevimli milliy taomlar maskanlaridan biriga aylandik — lekin retseptlarimiz o'zgarmagan: har bir taom qo'lda, sekin va sevgi bilan tayyorlanadi.</p>
+      <p>Osh qozonlarimiz faqat cho'yan, guruch — Farg'ona vodiysidan, go'sht — mahalliy fermalardan. Mehmon kirganidan chiqqunicha, u yerda o'zini uyidagidek his qilishi kerak — bizning asosiy qoidamiz shu.</p>
+    </div>
+    <div class="about-figures">
+      <div><b>31+</b><span>yil tajriba oshxonada</span></div>
+      <div><b>12</b><span>usta oshpaz jamoasi</span></div>
+      <div><b>7</b><span>kun / hafta ochiq</span></div>
+      <div><b>120</b><span>o'rin, 3 zal</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ikat"></div>
+
+<!-- MENU -->
+<section class="section dark" id="taomlar">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Dasturxonimiz</div>
+      <h2>Menyu</h2>
+      <p>Har bir bo'lim — dasturxonning bir qismi. Narxlar bitta porsiyaga ko'rsatilgan.</p>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="salat">Salatlar</button>
+      <button class="tab-btn" data-tab="shorva">Sho'rvalar</button>
+      <button class="tab-btn" data-tab="asosiy">Asosiy taomlar</button>
+      <button class="tab-btn" data-tab="kabob">Kabob & Shashlik</button>
+      <button class="tab-btn" data-tab="ichimlik">Ichimliklar</button>
+      <button class="tab-btn" data-tab="desert">Desertlar</button>
+    </div>
+
+    <div class="menu-grid active" data-tab="salat">
+      <div class="dish"><div class="dish-name"><h4>Achchiq-chuchuk</h4><p>Pomidor, piyoz, ko'katlar — klassik uzbek salatasi</p></div><div class="dish-leader"></div><div class="dish-price">18 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Ko'k salat</h4><p>Bahorgi ko'katlar, turp, smetana sousi bilan</p></div><div class="dish-leader"></div><div class="dish-price">16 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Vinegret</h4><p>Lavlagi, kartoshka, no'xat, o'simlik yog'i</p></div><div class="dish-leader"></div><div class="dish-price">17 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Tuxumli salat</h4><p>Qaynatilgan tuxum, bodring, mayonez</p></div><div class="dish-leader"></div><div class="dish-price">19 000</div></div>
+    </div>
+
+    <div class="menu-grid" data-tab="shorva">
+      <div class="dish"><div class="dish-name"><h4>Lagman</h4><p>Qo'lda tortilgan xamir, mol go'shti, sabzavotlar</p></div><div class="dish-leader"></div><div class="dish-price">32 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Mastava</h4><p>Guruchli sho'rva, go'sht va sabzavotlar bilan</p></div><div class="dish-leader"></div><div class="dish-price">26 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Shurpa</h4><p>Qo'y go'shtida pishirilgan boy sho'rva</p></div><div class="dish-leader"></div><div class="dish-price">30 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Norin</h4><p>Yupqa xamir, qazi, piyoz halqasi bilan</p></div><div class="dish-leader"></div><div class="dish-price">34 000</div></div>
+    </div>
+
+    <div class="menu-grid" data-tab="asosiy">
+      <div class="dish"><div class="dish-name"><h4>Toshkent oshi</h4><p>Qo'y go'shti, sabzi, no'xat — qozonda pishirilgan</p></div><div class="dish-leader"></div><div class="dish-price">45 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Manti</h4><p>Qo'lda tugilgan, qiyma to'ldirilgan, bug'da pishirilgan</p></div><div class="dish-leader"></div><div class="dish-price">36 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Dimlama</h4><p>Sabzavotlar va go'sht qatlamlari, sekin dimlangan</p></div><div class="dish-leader"></div><div class="dish-price">40 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Norin-somsa</h4><p>Tandirda pishirilgan qatlama somsa, qo'y go'shti bilan</p></div><div class="dish-leader"></div><div class="dish-price">14 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Qovurma lag'mon</h4><p>Qovurilgan lag'mon, mol go'shti va sabzavotlar</p></div><div class="dish-leader"></div><div class="dish-price">33 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Beshbarmoq</h4><p>Qo'lda tortilgan xamir, qaynatilgan go'sht, piyoz sousi</p></div><div class="dish-leader"></div><div class="dish-price">42 000</div></div>
+    </div>
+
+    <div class="menu-grid" data-tab="kabob">
+      <div class="dish"><div class="dish-name"><h4>Qo'y shashlik</h4><p>Cho'g'da pishirilgan, dumba yog'i bilan</p></div><div class="dish-leader"></div><div class="dish-price">32 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Lyulya kabob</h4><p>Qiymadan tayyorlangan, ziravorlar bilan</p></div><div class="dish-leader"></div><div class="dish-price">28 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Jigar shashlik</h4><p>Qo'y jigari, dumba yog'ida cho'g'da</p></div><div class="dish-leader"></div><div class="dish-price">24 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Tovuq shashlik</h4><p>Marinovka qilingan tovuq filesi</p></div><div class="dish-leader"></div><div class="dish-price">26 000</div></div>
+    </div>
+
+    <div class="menu-grid" data-tab="ichimlik">
+      <div class="dish"><div class="dish-name"><h4>Ko'k choy</h4><p>Choynakda, an'anaviy tarzda</p></div><div class="dish-leader"></div><div class="dish-price">8 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Qora choy</h4><p>Choynakda, limon bilan</p></div><div class="dish-leader"></div><div class="dish-price">8 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Kompot</h4><p>Mavsumiy mevalardan, uy tayyorlovi</p></div><div class="dish-leader"></div><div class="dish-price">12 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Ayron</h4><p>Sovuq, tabiiy qatiqdan tayyorlangan</p></div><div class="dish-leader"></div><div class="dish-price">10 000</div></div>
+    </div>
+
+    <div class="menu-grid" data-tab="desert">
+      <div class="dish"><div class="dish-name"><h4>Halvaytar</h4><p>An'anaviy uzbek shirinligi</p></div><div class="dish-leader"></div><div class="dish-price">15 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Parvarda</h4><p>Yumshoq, mo'rtlashgan shakar shirinligi</p></div><div class="dish-leader"></div><div class="dish-price">13 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Bog'i-bahor tort</h4><p>Uy tortlari, mavsumiy mevalar bilan</p></div><div class="dish-leader"></div><div class="dish-price">22 000</div></div>
+      <div class="dish"><div class="dish-name"><h4>Pashmak</h4><p>Ipaksimon, yong'oqli an'anaviy shirinlik</p></div><div class="dish-leader"></div><div class="dish-price">16 000</div></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="ikat"></div>
+
+<!-- AMBIENCE -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Zallarimiz</div>
+      <h2>Muhitimiz</h2>
+      <p>Har bir zal — o'z kayfiyatiga ega: oilaviy, tantanali va tashqi hovli.</p>
+    </div>
+    <div class="amb-grid">
+      <div class="amb-card">
+        <svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice"><rect width="300" height="375" fill="#1c2a45"/><g stroke="#cc9a3b" stroke-width="1" opacity="0.5"><path d="M0 40h300M0 100h300M0 160h300M0 220h300M0 280h300M0 340h300"/></g><circle cx="150" cy="180" r="70" fill="#a63d3d" opacity="0.85"/><circle cx="150" cy="180" r="70" stroke="#e0b65c" stroke-width="2"/><circle cx="150" cy="180" r="30" fill="#e0b65c"/></svg>
+        <span>Asosiy zal</span>
+      </div>
+      <div class="amb-card">
+        <svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice"><rect width="300" height="375" fill="#2e6363"/><g fill="#e0b65c"><circle cx="70" cy="90" r="16"/><circle cx="220" cy="130" r="12"/><circle cx="150" cy="230" r="20"/><circle cx="60" cy="300" r="10"/><circle cx="250" cy="290" r="14"/></g><g stroke="#f4ecd8" stroke-width="1" opacity="0.4"><path d="M0 0L300 375M300 0L0 375"/></g></svg>
+        <span>Hovli / tashqi terassa</span>
+      </div>
+      <div class="amb-card">
+        <svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice"><rect width="300" height="375" fill="#a63d3d"/><g stroke="#f4ecd8" stroke-width="1.4" opacity="0.55"><circle cx="150" cy="140" r="90"/><circle cx="150" cy="140" r="60"/><circle cx="150" cy="140" r="30"/></g><rect y="260" width="300" height="115" fill="#151f33"/></svg>
+        <span>VIP / tantanali zal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ikat"></div>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="sharhlar">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Mijozlar fikri</div>
+      <h2>Bizning mehmonlar aytadi</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi">
+        <p>"Oshi xuddi buvimniki kabi — guruchi bir-biriga yopishmagan, go'shti og'zida erib ketadi. Har safar kelganimda o'sha stolni band qilaman."</p>
+        <b>Dilnoza R.</b><span>Toshkent</span>
+      </div>
+      <div class="testi">
+        <p>"Shashlikni cho'g'da pishirishlarini tomosha qilish alohida zavq. Xizmat tez, muhit esa juda samimiy."</p>
+        <b>Jasur T.</b><span>Toshkent</span>
+      </div>
+      <div class="testi">
+        <p>"Oilaviy tug'ilgan kunni shu yerda nishonladik — VIP zal ajoyib, taomlar ko'p va mazali. Albatta qaytamiz."</p>
+        <b>Madina S.</b><span>Chirchiq</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ikat"></div>
+
+<!-- RESERVATION -->
+<section class="section" id="bandlash">
+  <div class="wrap">
+    <div class="resv">
+      <div class="resv-info">
+        <div class="eyebrow">Bandlash</div>
+        <h3>Dasturxonimizga taklif qilamiz</h3>
+        <p>Stol band qilish uchun formani to'ldiring — administratorimiz 15 daqiqa ichida siz bilan bog'lanadi.</p>
+        <div class="row"><b>Manzil</b> Chilonzor tumani, Bunyodkor ko'chasi, 24-uy, Toshkent</div>
+        <div class="row"><b>Telefon</b> +998 71 200 45 67</div>
+        <div class="row"><b>Ish vaqti</b> Har kuni, 10:00 — 23:00</div>
+      </div>
+      <div class="resv-form">
+        <form onsubmit="event.preventDefault(); document.getElementById('formOk').style.display='block'; this.reset();">
+          <div class="field"><label for="fname">Ismingiz</label><input id="fname" type="text" placeholder="Ismingizni kiriting" required></div>
+          <div class="field"><label for="fphone">Telefon raqam</label><input id="fphone" type="tel" placeholder="+998 __ ___ __ __" required></div>
+          <div class="field-row">
+            <div class="field"><label for="fdate">Sana</label><input id="fdate" type="date" required></div>
+            <div class="field"><label for="ftime">Vaqt</label><input id="ftime" type="time" required></div>
+          </div>
+          <div class="field">
+            <label for="fguests">Mehmonlar soni</label>
+            <select id="fguests" required>
+              <option value="">Tanlang</option>
+              <option>1–2 kishi</option>
+              <option>3–5 kishi</option>
+              <option>6–10 kishi</option>
+              <option>10+ kishi (VIP zal)</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center; margin-top:8px;">Bandlashni yuborish</button>
+          <p class="form-note" id="formOk" style="display:none; color:#e0b65c;">✓ Rahmat! So'rovingiz qabul qilindi, tez orada siz bilan bog'lanamiz.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">
+          <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#cc9a3b" stroke-width="1.6"/><circle cx="20" cy="20" r="5" fill="#a63d3d"/></svg>
+          Dasturxon
+        </div>
+        <p style="max-width:260px; font-size:0.9rem;">1994 yildan buyon Toshkent mehmonlariga milliy taomlar taqdim etamiz.</p>
+      </div>
+      <div>
+        <h5>Navigatsiya</h5>
+        <ul>
+          <li><a href="#top">Bosh sahifa</a></li>
+          <li><a href="#taomlar">Menyu</a></li>
+          <li><a href="#biz-haqimizda">Biz haqimizda</a></li>
+          <li><a href="#sharhlar">Sharhlar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Aloqa</h5>
+        <ul>
+          <li>+998 71 200 45 67</li>
+          <li>info@dasturxon.uz</li>
+          <li>Bunyodkor ko'chasi, 24</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Ijtimoiy tarmoqlar</h5>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Telegram</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Dasturxon restorani. Barcha huquqlar himoyalangan.</span>
+      <span>Toshkent, O'zbekiston</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.menu-grid').forEach(g=>g.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector('.menu-grid[data-tab="'+btn.dataset.tab+'"]').classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
